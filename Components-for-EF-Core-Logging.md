@@ -460,3 +460,27 @@ data = await db.Locations
 ```
 
 <img alt="image" src="https://github.com/user-attachments/assets/28579878-4bfb-44dc-b46a-78332d063447" />
+
+Notice below how one method adds a query tag, and the inner method adds its own tag -- surfacing both together in the resulting log entry.
+
+```csharp
+public IQueryable<Appointment> CapacityAffectingAppointments(int locationId, DateOnly startDate, DateOnly endDate) =>
+	Appointments
+	.Include(a => a.Status)
+	.Where(row =>
+		row.LocationId == locationId &&
+		row.Status!.AffectsCapacity &&
+		row.Date >= startDate &&
+		row.Date <= endDate)
+	.TagWith(nameof(CapacityAffectingAppointments));
+
+public async Task<DailySexSpeciesCount[]> GetDailySexSpeciesCountsAsync(int locationId, DateOnly startDate, DateOnly endDate) =>
+	await CapacityAffectingAppointments(locationId, startDate, endDate)
+		.Include(a => a.Patient)
+		.GroupBy(a => new { a.LocationId, a.Date, a.Patient!.SexId, a.Patient.SpeciesId })
+		.Select(grp => new DailySexSpeciesCount(grp.Key.LocationId, grp.Key.Date, grp.Key.SexId, grp.Key.SpeciesId, grp.Count()))
+		.TagWith(nameof(GetDailySexSpeciesCountsAsync))
+		.ToArrayAsync();
+```
+
+<img alt="Screenshot 2026-01-01 094706" src="https://github.com/user-attachments/assets/fa19e502-9531-4d49-b30e-0e8da0771c00" />
