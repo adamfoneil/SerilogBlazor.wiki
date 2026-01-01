@@ -444,3 +444,19 @@ public class PostgresSerilogEFQuery(IDbContextFactory<ApplicationDbContext> dbFa
 }
 ```
 </details>
+
+## How to get call locations
+
+One tricky thing about logging queries effectively is knowing where in your application they're being called. This was frankly new to me, but the secret is the EF Core **TagWith** method. Simply append a `TagWith` method call to the end of your query before you execute it. In this case, I use `nameof` the component where this particular query is called. You can use any string you want. Also really useful is the fact that tags from inner/nested queries will surface together.
+
+```csharp
+using var db = DbFactory.CreateDbContext();
+int clinicId = User?.CurrentClinicId ?? 0;
+data = await db.Locations
+  .Where(l => l.ClinicId == clinicId && l.IsActive)
+  .OrderBy(l => l.Name)
+  .TagWith(nameof(SelectLocation))
+  .ToArrayAsync();
+```
+
+<img alt="image" src="https://github.com/user-attachments/assets/28579878-4bfb-44dc-b46a-78332d063447" />
