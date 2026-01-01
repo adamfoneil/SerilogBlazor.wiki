@@ -62,7 +62,7 @@ What about these two injected services?
 @inject ISerilogEFQuery Query
 ```
 
-These are the parts you have to implement in your app. I could roll parts of this into the database-specific projects in this repo. That would make it easier for anyone adopting this. But it's pretty hard to debug new NuGet packages, so I offloaded all the app-specific code to my target application.
+These are the parts you have to implement in your app. I could roll parts of this into the database-specific projects in this repo. That would make it easier for anyone adopting this. But it's pretty hard to debug new NuGet packages, so I offloaded all the app-specific code to my target application where I could iterate much faster. (And this needed a lot of iteration! I got a lot of Copilot help with many of the particulars here. I make it look sort of easy here, but quite a lot was broken even with Copilot help -- but yes Copilot made it _much_ faster to develop this.)
 
 But here's the query indexer:
 
