@@ -391,7 +391,7 @@ And the `ISerilogEFQuery` implementation
 <details>
   <summary>PostgresSerilogEFQuery.cs</summary>
 
-```chsarp
+```csharp
 using Database;
 using Microsoft.EntityFrameworkCore;
 using SerilogBlazor.Abstractions.EFCore;
