@@ -384,8 +384,7 @@ public class PostgresQueryIndexer(
 	}
 }
 ```
-
-<details>
+</details>
 
 And the `ISerilogEFQuery` implementation
 
