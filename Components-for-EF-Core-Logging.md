@@ -1,4 +1,4 @@
-The default log view experience offered here in [SerilogGrid.razor](https://github.com/adamfoneil/SerilogBlazor/blob/master/SerilogBlazor.RCL/SerilogGrid.razor) is general purpose. When you need to inspect/debug EF Core query activity, some limitations of this view become apparent. See [issue 52](https://github.com/adamfoneil/SerilogBlazor/issues/52). To address this, I added a couple new components viewing SQL, parameters, affected objects, and call locations.
+The default log view experience offered here in [SerilogGrid.razor](https://github.com/adamfoneil/SerilogBlazor/blob/master/SerilogBlazor.RCL/SerilogGrid.razor) is general purpose. When you need to inspect/debug EF Core query activity, some limitations of this view become apparent. See [issue 52](https://github.com/adamfoneil/SerilogBlazor/issues/52). To address this, I added a couple new components for viewing SQL, parameters, affected objects, and call locations.
 
 A new search bar: [EFSearchBar.razor](https://github.com/adamfoneil/SerilogBlazor/blob/master/SerilogBlazor.RCL/EFCore/EFSearchBar.razor)
 
