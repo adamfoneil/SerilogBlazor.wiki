@@ -14,3 +14,6 @@ A new grid: [SerilogEFGrid.razor](https://github.com/adamfoneil/SerilogBlazor/bl
 <img alt="image" src="https://github.com/user-attachments/assets/87686a02-1a29-4aa2-b3c5-b6c1a9023b18" />
 </details>
 
+The raw Serilog data doesn't surface this info (object names, query intent, call locations via `Tags`) in an obvious way. It's there, but I wanted to extract/transform it for more efficient querying. To that end, I added an abstract class [EFQueryIndexer.cs](https://github.com/adamfoneil/SerilogBlazor/blob/master/SerilogBlazor.Abstractions/EFCore/EFQueryIndexer.cs).
+
+In fact, getting info about where in your app queries are called from requires using the EF Core **TagWith** method
