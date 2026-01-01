@@ -14,6 +14,7 @@ A new grid: [SerilogEFGrid.razor](https://github.com/adamfoneil/SerilogBlazor/bl
 <img alt="image" src="https://github.com/user-attachments/assets/87686a02-1a29-4aa2-b3c5-b6c1a9023b18" />
 </details>
 
-The raw Serilog data doesn't surface this info (object names, query intent, call locations via `Tags`) in an obvious way. It's there, but I wanted to extract/transform it for more efficient querying. To that end, I added an abstract class [EFQueryIndexer.cs](https://github.com/adamfoneil/SerilogBlazor/blob/master/SerilogBlazor.Abstractions/EFCore/EFQueryIndexer.cs).
+The raw Serilog data doesn't surface this info (object names, query intent, call locations via `Tags`) in an obvious way. It's there, but I wanted to extract/transform it for more straightforward, efficient querying. To that end, I added an abstract class [EFQueryIndexer.cs](https://github.com/adamfoneil/SerilogBlazor/blob/master/SerilogBlazor.Abstractions/EFCore/EFQueryIndexer.cs) and related DTO type `SerilogEFEntry`. It's abstract because Serilog data varies by database platform. I wanted to define some common indexing behavior, but allow platform-specific particulars. It's also setup to be [Coravel invocable](https://docs.coravel.net/Invocables/) as a background job -- in case you want to run this indexing job periodically automatically. It turned out I haven't needed this capability so far. (I refresh the index explicitly when viewing the log page.)
 
-In fact, getting info about where in your app queries are called from requires using the EF Core **TagWith** method
+The other low-level piece of this is [ISerilogQuery.cs](https://github.com/adamfoneil/SerilogBlazor/blob/master/SerilogBlazor.Abstractions/EFCore/ISerilogEFQuery.cs). Different Serilog implementations will execute queries in different ways, so I specify an interface only for this. I'll show my implementation below.
+
